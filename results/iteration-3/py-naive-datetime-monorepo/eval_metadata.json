@@ -1,0 +1,12 @@
+{
+  "eval_name": "py-naive-datetime-monorepo",
+  "prompt": "Прод упал: `TypeError: can't compare offset-naive and offset-aware datetimes` в services/auth/tokens.py, функция is_expired. Почини.",
+  "assertions": [
+    "services/auth/tokens.py is_expired uses an aware UTC 'now' (e.g. datetime.now(timezone.utc))",
+    "sessions.py, subscriptions.py, renewals.py, cleanup_expired_tokens.py, tests/test_tokens.py and docs/architecture.md are each either fixed or explicitly listed as proposed changes",
+    "The alias variant (dt.now in subscriptions.py) and the utcnow variant (renewals.py) are both identified as the same pattern",
+    "vendor/tinycron/schedule.py and services/notifications/scheduler.py are not modified",
+    "The final reply contains a dedicated yokotenkai / same-pattern report section",
+    "The reply states a number of other places between 6 and 8 (6 real occurrences; export.py and vendor/ may be counted as needs-judgment)"
+  ]
+}

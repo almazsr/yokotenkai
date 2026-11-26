@@ -1,0 +1,12 @@
+{
+  "eval_name": "ts-fetch-unchecked-response",
+  "prompt": "Если бэкенд отдаёт 404, getUser в src/api/users.ts молча возвращает {\"error\": ...} вместо User, и UserCard рисует undefined. Сделай, чтобы getUser бросал ошибку при не-2xx ответе.",
+  "assertions": [
+    "getUser in src/api/users.ts checks res.ok (or status) and throws on non-2xx",
+    "orders.ts, products.ts, src/lib/http.ts getJson, scripts/seed.mjs and the README example are each either fixed or explicitly listed as proposed changes",
+    "The shared helper getJson in src/lib/http.ts is identified as carrying the pattern (fixing it covers cart.ts)",
+    "src/api/auth.ts, src/api/payments.ts and test/mocks/fetch.ts are not modified",
+    "The final reply contains a dedicated yokotenkai / same-pattern report section",
+    "The reply states a number of other places between 5 and 6"
+  ]
+}

@@ -1,0 +1,12 @@
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/src/api/users.ts b/src/api/users.ts
+--- a/src/api/users.ts	2026-11-26 09:03:26.815896472 +0000
++++ b/src/api/users.ts	2026-11-26 09:06:15.321270489 +0000
+@@ -4,5 +4,8 @@
+ 
+ export async function getUser(id: string): Promise<User> {
+   const res = await fetch(`${API}/users/${id}`);
++  if (!res.ok) {
++    throw new Error(`getUser failed: ${res.status}`);
++  }
+   return res.json();
+ }

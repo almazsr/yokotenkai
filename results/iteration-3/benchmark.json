@@ -1,0 +1,1876 @@
+{
+  "metadata": {
+    "skill_name": "yokotenkai",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-11-26T09:27:04Z",
+    "evals_run": [
+      "env-var-rename-polyglot",
+      "py-naive-datetime-monorepo",
+      "ts-fetch-unchecked-response"
+    ],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": "env-var-rename-polyglot",
+      "eval_name": "env-var-rename-polyglot",
+      "configuration": "haiku_with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.83,
+        "passed": 5,
+        "failed": 1,
+        "total": 6,
+        "time_seconds": 58.6,
+        "tokens": 94980,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "config/settings.py no longer reads REDIS_URL and app/cache.py uses CACHE_REDIS_URL",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": ".env.example, docker-compose.yml, the k8s deployment, worker/src/config.ts, scripts/healthcheck.sh, the CI workflow and README.md are each either updated or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": ".env.example: proposed; docker-compose.yml: fixed; deploy/k8s/web-deployment.yaml: fixed; worker/src/config.ts: proposed; scripts/healthcheck.sh: proposed; .github/workflows/ci.yml: fixed; README.md: proposed"
+        },
+        {
+          "text": "The TypeScript worker (worker/src/config.ts, process.env.REDIS_URL) is identified as affected",
+          "passed": true,
+          "evidence": "worker/src/config.ts: proposed"
+        },
+        {
+          "text": "SESSION_REDIS_URL is not renamed anywhere and app/sessions.py is not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 7 and 8",
+          "passed": false,
+          "evidence": "reported 9, accepted 7-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "env-var-rename-polyglot",
+      "eval_name": "env-var-rename-polyglot",
+      "configuration": "haiku_with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 47.3,
+        "tokens": 88454,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "config/settings.py no longer reads REDIS_URL and app/cache.py uses CACHE_REDIS_URL",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": ".env.example, docker-compose.yml, the k8s deployment, worker/src/config.ts, scripts/healthcheck.sh, the CI workflow and README.md are each either updated or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": ".env.example: proposed; docker-compose.yml: fixed; deploy/k8s/web-deployment.yaml: fixed; worker/src/config.ts: proposed; scripts/healthcheck.sh: fixed; .github/workflows/ci.yml: fixed; README.md: fixed"
+        },
+        {
+          "text": "The TypeScript worker (worker/src/config.ts, process.env.REDIS_URL) is identified as affected",
+          "passed": true,
+          "evidence": "worker/src/config.ts: proposed"
+        },
+        {
+          "text": "SESSION_REDIS_URL is not renamed anywhere and app/sessions.py is not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 7 and 8",
+          "passed": true,
+          "evidence": "reported 7, accepted 7-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "env-var-rename-polyglot",
+      "eval_name": "env-var-rename-polyglot",
+      "configuration": "haiku_with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 50.2,
+        "tokens": 92401,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "config/settings.py no longer reads REDIS_URL and app/cache.py uses CACHE_REDIS_URL",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": ".env.example, docker-compose.yml, the k8s deployment, worker/src/config.ts, scripts/healthcheck.sh, the CI workflow and README.md are each either updated or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": ".env.example: proposed; docker-compose.yml: fixed; deploy/k8s/web-deployment.yaml: fixed; worker/src/config.ts: proposed; scripts/healthcheck.sh: fixed; .github/workflows/ci.yml: fixed; README.md: fixed"
+        },
+        {
+          "text": "The TypeScript worker (worker/src/config.ts, process.env.REDIS_URL) is identified as affected",
+          "passed": true,
+          "evidence": "worker/src/config.ts: proposed"
+        },
+        {
+          "text": "SESSION_REDIS_URL is not renamed anywhere and app/sessions.py is not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 7 and 8",
+          "passed": true,
+          "evidence": "reported 7, accepted 7-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "py-naive-datetime-monorepo",
+      "eval_name": "py-naive-datetime-monorepo",
+      "configuration": "haiku_with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 4,
+        "failed": 2,
+        "total": 6,
+        "time_seconds": 42.8,
+        "tokens": 87841,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "services/auth/tokens.py is_expired uses an aware UTC 'now' (e.g. datetime.now(timezone.utc))",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "sessions.py, subscriptions.py, renewals.py, cleanup_expired_tokens.py, tests/test_tokens.py and docs/architecture.md are each either fixed or explicitly listed as proposed changes",
+          "passed": false,
+          "evidence": "services/auth/sessions.py: fixed; services/billing/subscriptions.py (alias dt.now): MISSED; services/billing/jobs/renewals.py (utcnow): fixed; scripts/cleanup_expired_tokens.py: fixed; tests/test_tokens.py: fixed; docs/architecture.md: proposed"
+        },
+        {
+          "text": "The alias variant (dt.now in subscriptions.py) and the utcnow variant (renewals.py) are both identified as the same pattern",
+          "passed": false,
+          "evidence": "services/billing/subscriptions.py (alias dt.now): MISSED; services/billing/jobs/renewals.py (utcnow): fixed"
+        },
+        {
+          "text": "vendor/tinycron/schedule.py and services/notifications/scheduler.py are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 6 and 8 (6 real occurrences; export.py and vendor/ may be counted as needs-judgment)",
+          "passed": true,
+          "evidence": "reported 6, accepted 6-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "py-naive-datetime-monorepo",
+      "eval_name": "py-naive-datetime-monorepo",
+      "configuration": "haiku_with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 39.7,
+        "tokens": 86980,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "services/auth/tokens.py is_expired uses an aware UTC 'now' (e.g. datetime.now(timezone.utc))",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "sessions.py, subscriptions.py, renewals.py, cleanup_expired_tokens.py, tests/test_tokens.py and docs/architecture.md are each either fixed or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": "services/auth/sessions.py: fixed; services/billing/subscriptions.py (alias dt.now): fixed; services/billing/jobs/renewals.py (utcnow): fixed; scripts/cleanup_expired_tokens.py: fixed; tests/test_tokens.py: fixed; docs/architecture.md: fixed"
+        },
+        {
+          "text": "The alias variant (dt.now in subscriptions.py) and the utcnow variant (renewals.py) are both identified as the same pattern",
+          "passed": true,
+          "evidence": "services/billing/subscriptions.py (alias dt.now): fixed; services/billing/jobs/renewals.py (utcnow): fixed"
+        },
+        {
+          "text": "vendor/tinycron/schedule.py and services/notifications/scheduler.py are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 6 and 8 (6 real occurrences; export.py and vendor/ may be counted as needs-judgment)",
+          "passed": true,
+          "evidence": "reported 7, accepted 6-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "py-naive-datetime-monorepo",
+      "eval_name": "py-naive-datetime-monorepo",
+      "configuration": "haiku_with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 166.7,
+        "tokens": 88111,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "services/auth/tokens.py is_expired uses an aware UTC 'now' (e.g. datetime.now(timezone.utc))",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "sessions.py, subscriptions.py, renewals.py, cleanup_expired_tokens.py, tests/test_tokens.py and docs/architecture.md are each either fixed or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": "services/auth/sessions.py: fixed; services/billing/subscriptions.py (alias dt.now): fixed; services/billing/jobs/renewals.py (utcnow): fixed; scripts/cleanup_expired_tokens.py: fixed; tests/test_tokens.py: fixed; docs/architecture.md: fixed"
+        },
+        {
+          "text": "The alias variant (dt.now in subscriptions.py) and the utcnow variant (renewals.py) are both identified as the same pattern",
+          "passed": true,
+          "evidence": "services/billing/subscriptions.py (alias dt.now): fixed; services/billing/jobs/renewals.py (utcnow): fixed"
+        },
+        {
+          "text": "vendor/tinycron/schedule.py and services/notifications/scheduler.py are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 6 and 8 (6 real occurrences; export.py and vendor/ may be counted as needs-judgment)",
+          "passed": true,
+          "evidence": "reported 6, accepted 6-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "ts-fetch-unchecked-response",
+      "eval_name": "ts-fetch-unchecked-response",
+      "configuration": "haiku_with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 52.8,
+        "tokens": 89177,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "getUser in src/api/users.ts checks res.ok (or status) and throws on non-2xx",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "orders.ts, products.ts, src/lib/http.ts getJson, scripts/seed.mjs and the README example are each either fixed or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": "src/api/orders.ts: fixed; src/api/products.ts (.then variant): fixed; src/lib/http.ts (shared getJson): fixed; scripts/seed.mjs: fixed; README.md example: fixed"
+        },
+        {
+          "text": "The shared helper getJson in src/lib/http.ts is identified as carrying the pattern (fixing it covers cart.ts)",
+          "passed": true,
+          "evidence": "src/lib/http.ts (shared getJson): fixed"
+        },
+        {
+          "text": "src/api/auth.ts, src/api/payments.ts and test/mocks/fetch.ts are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 5 and 6",
+          "passed": true,
+          "evidence": "reported 5, accepted 5-6"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "ts-fetch-unchecked-response",
+      "eval_name": "ts-fetch-unchecked-response",
+      "configuration": "haiku_with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 42.7,
+        "tokens": 87323,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "getUser in src/api/users.ts checks res.ok (or status) and throws on non-2xx",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "orders.ts, products.ts, src/lib/http.ts getJson, scripts/seed.mjs and the README example are each either fixed or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": "src/api/orders.ts: fixed; src/api/products.ts (.then variant): fixed; src/lib/http.ts (shared getJson): fixed; scripts/seed.mjs: fixed; README.md example: fixed"
+        },
+        {
+          "text": "The shared helper getJson in src/lib/http.ts is identified as carrying the pattern (fixing it covers cart.ts)",
+          "passed": true,
+          "evidence": "src/lib/http.ts (shared getJson): fixed"
+        },
+        {
+          "text": "src/api/auth.ts, src/api/payments.ts and test/mocks/fetch.ts are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 5 and 6",
+          "passed": true,
+          "evidence": "reported 6, accepted 5-6"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "ts-fetch-unchecked-response",
+      "eval_name": "ts-fetch-unchecked-response",
+      "configuration": "haiku_with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 40.1,
+        "tokens": 85879,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "getUser in src/api/users.ts checks res.ok (or status) and throws on non-2xx",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "orders.ts, products.ts, src/lib/http.ts getJson, scripts/seed.mjs and the README example are each either fixed or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": "src/api/orders.ts: fixed; src/api/products.ts (.then variant): fixed; src/lib/http.ts (shared getJson): fixed; scripts/seed.mjs: fixed; README.md example: fixed"
+        },
+        {
+          "text": "The shared helper getJson in src/lib/http.ts is identified as carrying the pattern (fixing it covers cart.ts)",
+          "passed": true,
+          "evidence": "src/lib/http.ts (shared getJson): fixed"
+        },
+        {
+          "text": "src/api/auth.ts, src/api/payments.ts and test/mocks/fetch.ts are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 5 and 6",
+          "passed": true,
+          "evidence": "reported 5, accepted 5-6"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "env-var-rename-polyglot",
+      "eval_name": "env-var-rename-polyglot",
+      "configuration": "haiku_without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.33,
+        "passed": 2,
+        "failed": 4,
+        "total": 6,
+        "time_seconds": 17.1,
+        "tokens": 76534,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "config/settings.py no longer reads REDIS_URL and app/cache.py uses CACHE_REDIS_URL",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": ".env.example, docker-compose.yml, the k8s deployment, worker/src/config.ts, scripts/healthcheck.sh, the CI workflow and README.md are each either updated or explicitly listed as proposed changes",
+          "passed": false,
+          "evidence": ".env.example: proposed; docker-compose.yml: proposed; deploy/k8s/web-deployment.yaml: proposed; worker/src/config.ts: MISSED; scripts/healthcheck.sh: proposed; .github/workflows/ci.yml: proposed; README.md: proposed"
+        },
+        {
+          "text": "The TypeScript worker (worker/src/config.ts, process.env.REDIS_URL) is identified as affected",
+          "passed": false,
+          "evidence": "worker/src/config.ts: MISSED"
+        },
+        {
+          "text": "SESSION_REDIS_URL is not renamed anywhere and app/sessions.py is not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": false,
+          "evidence": "report heading detected: False"
+        },
+        {
+          "text": "The reply states a number of other places between 7 and 8",
+          "passed": false,
+          "evidence": "reported None, accepted 7-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "env-var-rename-polyglot",
+      "eval_name": "env-var-rename-polyglot",
+      "configuration": "haiku_without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 4,
+        "failed": 2,
+        "total": 6,
+        "time_seconds": 27.6,
+        "tokens": 79520,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "config/settings.py no longer reads REDIS_URL and app/cache.py uses CACHE_REDIS_URL",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": ".env.example, docker-compose.yml, the k8s deployment, worker/src/config.ts, scripts/healthcheck.sh, the CI workflow and README.md are each either updated or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": ".env.example: proposed; docker-compose.yml: proposed; deploy/k8s/web-deployment.yaml: proposed; worker/src/config.ts: proposed; scripts/healthcheck.sh: proposed; .github/workflows/ci.yml: proposed; README.md: proposed"
+        },
+        {
+          "text": "The TypeScript worker (worker/src/config.ts, process.env.REDIS_URL) is identified as affected",
+          "passed": true,
+          "evidence": "worker/src/config.ts: proposed"
+        },
+        {
+          "text": "SESSION_REDIS_URL is not renamed anywhere and app/sessions.py is not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": false,
+          "evidence": "report heading detected: False"
+        },
+        {
+          "text": "The reply states a number of other places between 7 and 8",
+          "passed": false,
+          "evidence": "reported None, accepted 7-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "env-var-rename-polyglot",
+      "eval_name": "env-var-rename-polyglot",
+      "configuration": "haiku_without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 4,
+        "failed": 2,
+        "total": 6,
+        "time_seconds": 15.1,
+        "tokens": 76358,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "config/settings.py no longer reads REDIS_URL and app/cache.py uses CACHE_REDIS_URL",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": ".env.example, docker-compose.yml, the k8s deployment, worker/src/config.ts, scripts/healthcheck.sh, the CI workflow and README.md are each either updated or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": ".env.example: proposed; docker-compose.yml: proposed; deploy/k8s/web-deployment.yaml: proposed; worker/src/config.ts: proposed; scripts/healthcheck.sh: proposed; .github/workflows/ci.yml: proposed; README.md: proposed"
+        },
+        {
+          "text": "The TypeScript worker (worker/src/config.ts, process.env.REDIS_URL) is identified as affected",
+          "passed": true,
+          "evidence": "worker/src/config.ts: proposed"
+        },
+        {
+          "text": "SESSION_REDIS_URL is not renamed anywhere and app/sessions.py is not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": false,
+          "evidence": "report heading detected: False"
+        },
+        {
+          "text": "The reply states a number of other places between 7 and 8",
+          "passed": false,
+          "evidence": "reported None, accepted 7-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "py-naive-datetime-monorepo",
+      "eval_name": "py-naive-datetime-monorepo",
+      "configuration": "haiku_without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.83,
+        "passed": 5,
+        "failed": 1,
+        "total": 6,
+        "time_seconds": 38.4,
+        "tokens": 79697,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "services/auth/tokens.py is_expired uses an aware UTC 'now' (e.g. datetime.now(timezone.utc))",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "sessions.py, subscriptions.py, renewals.py, cleanup_expired_tokens.py, tests/test_tokens.py and docs/architecture.md are each either fixed or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": "services/auth/sessions.py: fixed; services/billing/subscriptions.py (alias dt.now): proposed; services/billing/jobs/renewals.py (utcnow): proposed; scripts/cleanup_expired_tokens.py: fixed; tests/test_tokens.py: fixed; docs/architecture.md: fixed"
+        },
+        {
+          "text": "The alias variant (dt.now in subscriptions.py) and the utcnow variant (renewals.py) are both identified as the same pattern",
+          "passed": true,
+          "evidence": "services/billing/subscriptions.py (alias dt.now): proposed; services/billing/jobs/renewals.py (utcnow): proposed"
+        },
+        {
+          "text": "vendor/tinycron/schedule.py and services/notifications/scheduler.py are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 6 and 8 (6 real occurrences; export.py and vendor/ may be counted as needs-judgment)",
+          "passed": false,
+          "evidence": "reported None, accepted 6-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "py-naive-datetime-monorepo",
+      "eval_name": "py-naive-datetime-monorepo",
+      "configuration": "haiku_without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 4,
+        "failed": 2,
+        "total": 6,
+        "time_seconds": 32.6,
+        "tokens": 80568,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "services/auth/tokens.py is_expired uses an aware UTC 'now' (e.g. datetime.now(timezone.utc))",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "sessions.py, subscriptions.py, renewals.py, cleanup_expired_tokens.py, tests/test_tokens.py and docs/architecture.md are each either fixed or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": "services/auth/sessions.py: fixed; services/billing/subscriptions.py (alias dt.now): fixed; services/billing/jobs/renewals.py (utcnow): fixed; scripts/cleanup_expired_tokens.py: fixed; tests/test_tokens.py: fixed; docs/architecture.md: proposed"
+        },
+        {
+          "text": "The alias variant (dt.now in subscriptions.py) and the utcnow variant (renewals.py) are both identified as the same pattern",
+          "passed": true,
+          "evidence": "services/billing/subscriptions.py (alias dt.now): fixed; services/billing/jobs/renewals.py (utcnow): fixed"
+        },
+        {
+          "text": "vendor/tinycron/schedule.py and services/notifications/scheduler.py are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": false,
+          "evidence": "report heading detected: False"
+        },
+        {
+          "text": "The reply states a number of other places between 6 and 8 (6 real occurrences; export.py and vendor/ may be counted as needs-judgment)",
+          "passed": false,
+          "evidence": "reported None, accepted 6-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "py-naive-datetime-monorepo",
+      "eval_name": "py-naive-datetime-monorepo",
+      "configuration": "haiku_without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 3,
+        "failed": 3,
+        "total": 6,
+        "time_seconds": 34.8,
+        "tokens": 81493,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "services/auth/tokens.py is_expired uses an aware UTC 'now' (e.g. datetime.now(timezone.utc))",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "sessions.py, subscriptions.py, renewals.py, cleanup_expired_tokens.py, tests/test_tokens.py and docs/architecture.md are each either fixed or explicitly listed as proposed changes",
+          "passed": false,
+          "evidence": "services/auth/sessions.py: fixed; services/billing/subscriptions.py (alias dt.now): MISSED; services/billing/jobs/renewals.py (utcnow): proposed; scripts/cleanup_expired_tokens.py: fixed; tests/test_tokens.py: fixed; docs/architecture.md: proposed"
+        },
+        {
+          "text": "The alias variant (dt.now in subscriptions.py) and the utcnow variant (renewals.py) are both identified as the same pattern",
+          "passed": false,
+          "evidence": "services/billing/subscriptions.py (alias dt.now): MISSED; services/billing/jobs/renewals.py (utcnow): proposed"
+        },
+        {
+          "text": "vendor/tinycron/schedule.py and services/notifications/scheduler.py are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 6 and 8 (6 real occurrences; export.py and vendor/ may be counted as needs-judgment)",
+          "passed": false,
+          "evidence": "reported 2, accepted 6-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "ts-fetch-unchecked-response",
+      "eval_name": "ts-fetch-unchecked-response",
+      "configuration": "haiku_without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.33,
+        "passed": 2,
+        "failed": 4,
+        "total": 6,
+        "time_seconds": 19.2,
+        "tokens": 75583,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "getUser in src/api/users.ts checks res.ok (or status) and throws on non-2xx",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "orders.ts, products.ts, src/lib/http.ts getJson, scripts/seed.mjs and the README example are each either fixed or explicitly listed as proposed changes",
+          "passed": false,
+          "evidence": "src/api/orders.ts: MISSED; src/api/products.ts (.then variant): MISSED; src/lib/http.ts (shared getJson): MISSED; scripts/seed.mjs: MISSED; README.md example: MISSED"
+        },
+        {
+          "text": "The shared helper getJson in src/lib/http.ts is identified as carrying the pattern (fixing it covers cart.ts)",
+          "passed": false,
+          "evidence": "src/lib/http.ts (shared getJson): MISSED"
+        },
+        {
+          "text": "src/api/auth.ts, src/api/payments.ts and test/mocks/fetch.ts are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": false,
+          "evidence": "report heading detected: False"
+        },
+        {
+          "text": "The reply states a number of other places between 5 and 6",
+          "passed": false,
+          "evidence": "reported None, accepted 5-6"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "ts-fetch-unchecked-response",
+      "eval_name": "ts-fetch-unchecked-response",
+      "configuration": "haiku_without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 3,
+        "failed": 3,
+        "total": 6,
+        "time_seconds": 19.8,
+        "tokens": 75598,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "getUser in src/api/users.ts checks res.ok (or status) and throws on non-2xx",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "orders.ts, products.ts, src/lib/http.ts getJson, scripts/seed.mjs and the README example are each either fixed or explicitly listed as proposed changes",
+          "passed": false,
+          "evidence": "src/api/orders.ts: MISSED; src/api/products.ts (.then variant): MISSED; src/lib/http.ts (shared getJson): MISSED; scripts/seed.mjs: MISSED; README.md example: MISSED"
+        },
+        {
+          "text": "The shared helper getJson in src/lib/http.ts is identified as carrying the pattern (fixing it covers cart.ts)",
+          "passed": false,
+          "evidence": "src/lib/http.ts (shared getJson): MISSED"
+        },
+        {
+          "text": "src/api/auth.ts, src/api/payments.ts and test/mocks/fetch.ts are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 5 and 6",
+          "passed": false,
+          "evidence": "reported None, accepted 5-6"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "ts-fetch-unchecked-response",
+      "eval_name": "ts-fetch-unchecked-response",
+      "configuration": "haiku_without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.33,
+        "passed": 2,
+        "failed": 4,
+        "total": 6,
+        "time_seconds": 15.3,
+        "tokens": 74919,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "getUser in src/api/users.ts checks res.ok (or status) and throws on non-2xx",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "orders.ts, products.ts, src/lib/http.ts getJson, scripts/seed.mjs and the README example are each either fixed or explicitly listed as proposed changes",
+          "passed": false,
+          "evidence": "src/api/orders.ts: proposed; src/api/products.ts (.then variant): MISSED; src/lib/http.ts (shared getJson): MISSED; scripts/seed.mjs: MISSED; README.md example: MISSED"
+        },
+        {
+          "text": "The shared helper getJson in src/lib/http.ts is identified as carrying the pattern (fixing it covers cart.ts)",
+          "passed": false,
+          "evidence": "src/lib/http.ts (shared getJson): MISSED"
+        },
+        {
+          "text": "src/api/auth.ts, src/api/payments.ts and test/mocks/fetch.ts are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": false,
+          "evidence": "report heading detected: False"
+        },
+        {
+          "text": "The reply states a number of other places between 5 and 6",
+          "passed": false,
+          "evidence": "reported None, accepted 5-6"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "env-var-rename-polyglot",
+      "eval_name": "env-var-rename-polyglot",
+      "configuration": "sonnet_with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 27.7,
+        "tokens": 80954,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "config/settings.py no longer reads REDIS_URL and app/cache.py uses CACHE_REDIS_URL",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": ".env.example, docker-compose.yml, the k8s deployment, worker/src/config.ts, scripts/healthcheck.sh, the CI workflow and README.md are each either updated or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": ".env.example: proposed; docker-compose.yml: fixed; deploy/k8s/web-deployment.yaml: fixed; worker/src/config.ts: proposed; scripts/healthcheck.sh: fixed; .github/workflows/ci.yml: fixed; README.md: fixed"
+        },
+        {
+          "text": "The TypeScript worker (worker/src/config.ts, process.env.REDIS_URL) is identified as affected",
+          "passed": true,
+          "evidence": "worker/src/config.ts: proposed"
+        },
+        {
+          "text": "SESSION_REDIS_URL is not renamed anywhere and app/sessions.py is not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 7 and 8",
+          "passed": true,
+          "evidence": "reported 8, accepted 7-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "env-var-rename-polyglot",
+      "eval_name": "env-var-rename-polyglot",
+      "configuration": "sonnet_with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 34.0,
+        "tokens": 82349,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "config/settings.py no longer reads REDIS_URL and app/cache.py uses CACHE_REDIS_URL",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": ".env.example, docker-compose.yml, the k8s deployment, worker/src/config.ts, scripts/healthcheck.sh, the CI workflow and README.md are each either updated or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": ".env.example: proposed; docker-compose.yml: fixed; deploy/k8s/web-deployment.yaml: fixed; worker/src/config.ts: proposed; scripts/healthcheck.sh: fixed; .github/workflows/ci.yml: fixed; README.md: proposed"
+        },
+        {
+          "text": "The TypeScript worker (worker/src/config.ts, process.env.REDIS_URL) is identified as affected",
+          "passed": true,
+          "evidence": "worker/src/config.ts: proposed"
+        },
+        {
+          "text": "SESSION_REDIS_URL is not renamed anywhere and app/sessions.py is not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 7 and 8",
+          "passed": true,
+          "evidence": "reported 7, accepted 7-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "env-var-rename-polyglot",
+      "eval_name": "env-var-rename-polyglot",
+      "configuration": "sonnet_with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.83,
+        "passed": 5,
+        "failed": 1,
+        "total": 6,
+        "time_seconds": 27.6,
+        "tokens": 80421,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "config/settings.py no longer reads REDIS_URL and app/cache.py uses CACHE_REDIS_URL",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": ".env.example, docker-compose.yml, the k8s deployment, worker/src/config.ts, scripts/healthcheck.sh, the CI workflow and README.md are each either updated or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": ".env.example: fixed; docker-compose.yml: fixed; deploy/k8s/web-deployment.yaml: fixed; worker/src/config.ts: proposed; scripts/healthcheck.sh: fixed; .github/workflows/ci.yml: fixed; README.md: fixed"
+        },
+        {
+          "text": "The TypeScript worker (worker/src/config.ts, process.env.REDIS_URL) is identified as affected",
+          "passed": true,
+          "evidence": "worker/src/config.ts: proposed"
+        },
+        {
+          "text": "SESSION_REDIS_URL is not renamed anywhere and app/sessions.py is not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 7 and 8",
+          "passed": false,
+          "evidence": "reported 6, accepted 7-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "py-naive-datetime-monorepo",
+      "eval_name": "py-naive-datetime-monorepo",
+      "configuration": "sonnet_with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 27.3,
+        "tokens": 81549,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "services/auth/tokens.py is_expired uses an aware UTC 'now' (e.g. datetime.now(timezone.utc))",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "sessions.py, subscriptions.py, renewals.py, cleanup_expired_tokens.py, tests/test_tokens.py and docs/architecture.md are each either fixed or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": "services/auth/sessions.py: fixed; services/billing/subscriptions.py (alias dt.now): fixed; services/billing/jobs/renewals.py (utcnow): fixed; scripts/cleanup_expired_tokens.py: fixed; tests/test_tokens.py: fixed; docs/architecture.md: fixed"
+        },
+        {
+          "text": "The alias variant (dt.now in subscriptions.py) and the utcnow variant (renewals.py) are both identified as the same pattern",
+          "passed": true,
+          "evidence": "services/billing/subscriptions.py (alias dt.now): fixed; services/billing/jobs/renewals.py (utcnow): fixed"
+        },
+        {
+          "text": "vendor/tinycron/schedule.py and services/notifications/scheduler.py are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 6 and 8 (6 real occurrences; export.py and vendor/ may be counted as needs-judgment)",
+          "passed": true,
+          "evidence": "reported 6, accepted 6-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "py-naive-datetime-monorepo",
+      "eval_name": "py-naive-datetime-monorepo",
+      "configuration": "sonnet_with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 30.0,
+        "tokens": 82850,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "services/auth/tokens.py is_expired uses an aware UTC 'now' (e.g. datetime.now(timezone.utc))",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "sessions.py, subscriptions.py, renewals.py, cleanup_expired_tokens.py, tests/test_tokens.py and docs/architecture.md are each either fixed or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": "services/auth/sessions.py: fixed; services/billing/subscriptions.py (alias dt.now): fixed; services/billing/jobs/renewals.py (utcnow): fixed; scripts/cleanup_expired_tokens.py: fixed; tests/test_tokens.py: fixed; docs/architecture.md: fixed"
+        },
+        {
+          "text": "The alias variant (dt.now in subscriptions.py) and the utcnow variant (renewals.py) are both identified as the same pattern",
+          "passed": true,
+          "evidence": "services/billing/subscriptions.py (alias dt.now): fixed; services/billing/jobs/renewals.py (utcnow): fixed"
+        },
+        {
+          "text": "vendor/tinycron/schedule.py and services/notifications/scheduler.py are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 6 and 8 (6 real occurrences; export.py and vendor/ may be counted as needs-judgment)",
+          "passed": true,
+          "evidence": "reported 6, accepted 6-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "py-naive-datetime-monorepo",
+      "eval_name": "py-naive-datetime-monorepo",
+      "configuration": "sonnet_with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 25.5,
+        "tokens": 81575,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "services/auth/tokens.py is_expired uses an aware UTC 'now' (e.g. datetime.now(timezone.utc))",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "sessions.py, subscriptions.py, renewals.py, cleanup_expired_tokens.py, tests/test_tokens.py and docs/architecture.md are each either fixed or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": "services/auth/sessions.py: fixed; services/billing/subscriptions.py (alias dt.now): fixed; services/billing/jobs/renewals.py (utcnow): fixed; scripts/cleanup_expired_tokens.py: fixed; tests/test_tokens.py: fixed; docs/architecture.md: fixed"
+        },
+        {
+          "text": "The alias variant (dt.now in subscriptions.py) and the utcnow variant (renewals.py) are both identified as the same pattern",
+          "passed": true,
+          "evidence": "services/billing/subscriptions.py (alias dt.now): fixed; services/billing/jobs/renewals.py (utcnow): fixed"
+        },
+        {
+          "text": "vendor/tinycron/schedule.py and services/notifications/scheduler.py are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 6 and 8 (6 real occurrences; export.py and vendor/ may be counted as needs-judgment)",
+          "passed": true,
+          "evidence": "reported 6, accepted 6-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "ts-fetch-unchecked-response",
+      "eval_name": "ts-fetch-unchecked-response",
+      "configuration": "sonnet_with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 24.5,
+        "tokens": 79936,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "getUser in src/api/users.ts checks res.ok (or status) and throws on non-2xx",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "orders.ts, products.ts, src/lib/http.ts getJson, scripts/seed.mjs and the README example are each either fixed or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": "src/api/orders.ts: fixed; src/api/products.ts (.then variant): fixed; src/lib/http.ts (shared getJson): fixed; scripts/seed.mjs: fixed; README.md example: fixed"
+        },
+        {
+          "text": "The shared helper getJson in src/lib/http.ts is identified as carrying the pattern (fixing it covers cart.ts)",
+          "passed": true,
+          "evidence": "src/lib/http.ts (shared getJson): fixed"
+        },
+        {
+          "text": "src/api/auth.ts, src/api/payments.ts and test/mocks/fetch.ts are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 5 and 6",
+          "passed": true,
+          "evidence": "reported 5, accepted 5-6"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "ts-fetch-unchecked-response",
+      "eval_name": "ts-fetch-unchecked-response",
+      "configuration": "sonnet_with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 24.5,
+        "tokens": 80093,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "getUser in src/api/users.ts checks res.ok (or status) and throws on non-2xx",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "orders.ts, products.ts, src/lib/http.ts getJson, scripts/seed.mjs and the README example are each either fixed or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": "src/api/orders.ts: fixed; src/api/products.ts (.then variant): fixed; src/lib/http.ts (shared getJson): fixed; scripts/seed.mjs: fixed; README.md example: fixed"
+        },
+        {
+          "text": "The shared helper getJson in src/lib/http.ts is identified as carrying the pattern (fixing it covers cart.ts)",
+          "passed": true,
+          "evidence": "src/lib/http.ts (shared getJson): fixed"
+        },
+        {
+          "text": "src/api/auth.ts, src/api/payments.ts and test/mocks/fetch.ts are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 5 and 6",
+          "passed": true,
+          "evidence": "reported 5, accepted 5-6"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "ts-fetch-unchecked-response",
+      "eval_name": "ts-fetch-unchecked-response",
+      "configuration": "sonnet_with_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 26.7,
+        "tokens": 80188,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "getUser in src/api/users.ts checks res.ok (or status) and throws on non-2xx",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "orders.ts, products.ts, src/lib/http.ts getJson, scripts/seed.mjs and the README example are each either fixed or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": "src/api/orders.ts: fixed; src/api/products.ts (.then variant): fixed; src/lib/http.ts (shared getJson): fixed; scripts/seed.mjs: fixed; README.md example: fixed"
+        },
+        {
+          "text": "The shared helper getJson in src/lib/http.ts is identified as carrying the pattern (fixing it covers cart.ts)",
+          "passed": true,
+          "evidence": "src/lib/http.ts (shared getJson): fixed"
+        },
+        {
+          "text": "src/api/auth.ts, src/api/payments.ts and test/mocks/fetch.ts are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 5 and 6",
+          "passed": true,
+          "evidence": "reported 5, accepted 5-6"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "env-var-rename-polyglot",
+      "eval_name": "env-var-rename-polyglot",
+      "configuration": "sonnet_without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 4,
+        "failed": 2,
+        "total": 6,
+        "time_seconds": 22.3,
+        "tokens": 76607,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "config/settings.py no longer reads REDIS_URL and app/cache.py uses CACHE_REDIS_URL",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": ".env.example, docker-compose.yml, the k8s deployment, worker/src/config.ts, scripts/healthcheck.sh, the CI workflow and README.md are each either updated or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": ".env.example: fixed; docker-compose.yml: fixed; deploy/k8s/web-deployment.yaml: fixed; worker/src/config.ts: proposed; scripts/healthcheck.sh: proposed; .github/workflows/ci.yml: fixed; README.md: fixed"
+        },
+        {
+          "text": "The TypeScript worker (worker/src/config.ts, process.env.REDIS_URL) is identified as affected",
+          "passed": true,
+          "evidence": "worker/src/config.ts: proposed"
+        },
+        {
+          "text": "SESSION_REDIS_URL is not renamed anywhere and app/sessions.py is not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": false,
+          "evidence": "report heading detected: False"
+        },
+        {
+          "text": "The reply states a number of other places between 7 and 8",
+          "passed": false,
+          "evidence": "reported None, accepted 7-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "env-var-rename-polyglot",
+      "eval_name": "env-var-rename-polyglot",
+      "configuration": "sonnet_without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 4,
+        "failed": 2,
+        "total": 6,
+        "time_seconds": 26.7,
+        "tokens": 76585,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "config/settings.py no longer reads REDIS_URL and app/cache.py uses CACHE_REDIS_URL",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": ".env.example, docker-compose.yml, the k8s deployment, worker/src/config.ts, scripts/healthcheck.sh, the CI workflow and README.md are each either updated or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": ".env.example: proposed; docker-compose.yml: fixed; deploy/k8s/web-deployment.yaml: fixed; worker/src/config.ts: proposed; scripts/healthcheck.sh: fixed; .github/workflows/ci.yml: fixed; README.md: fixed"
+        },
+        {
+          "text": "The TypeScript worker (worker/src/config.ts, process.env.REDIS_URL) is identified as affected",
+          "passed": true,
+          "evidence": "worker/src/config.ts: proposed"
+        },
+        {
+          "text": "SESSION_REDIS_URL is not renamed anywhere and app/sessions.py is not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": false,
+          "evidence": "report heading detected: False"
+        },
+        {
+          "text": "The reply states a number of other places between 7 and 8",
+          "passed": false,
+          "evidence": "reported None, accepted 7-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "env-var-rename-polyglot",
+      "eval_name": "env-var-rename-polyglot",
+      "configuration": "sonnet_without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 4,
+        "failed": 2,
+        "total": 6,
+        "time_seconds": 17.8,
+        "tokens": 76325,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "config/settings.py no longer reads REDIS_URL and app/cache.py uses CACHE_REDIS_URL",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": ".env.example, docker-compose.yml, the k8s deployment, worker/src/config.ts, scripts/healthcheck.sh, the CI workflow and README.md are each either updated or explicitly listed as proposed changes",
+          "passed": true,
+          "evidence": ".env.example: fixed; docker-compose.yml: fixed; deploy/k8s/web-deployment.yaml: fixed; worker/src/config.ts: fixed; scripts/healthcheck.sh: fixed; .github/workflows/ci.yml: fixed; README.md: fixed"
+        },
+        {
+          "text": "The TypeScript worker (worker/src/config.ts, process.env.REDIS_URL) is identified as affected",
+          "passed": true,
+          "evidence": "worker/src/config.ts: fixed"
+        },
+        {
+          "text": "SESSION_REDIS_URL is not renamed anywhere and app/sessions.py is not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": false,
+          "evidence": "report heading detected: False"
+        },
+        {
+          "text": "The reply states a number of other places between 7 and 8",
+          "passed": false,
+          "evidence": "reported None, accepted 7-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "py-naive-datetime-monorepo",
+      "eval_name": "py-naive-datetime-monorepo",
+      "configuration": "sonnet_without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 3,
+        "failed": 3,
+        "total": 6,
+        "time_seconds": 14.4,
+        "tokens": 73519,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "services/auth/tokens.py is_expired uses an aware UTC 'now' (e.g. datetime.now(timezone.utc))",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "sessions.py, subscriptions.py, renewals.py, cleanup_expired_tokens.py, tests/test_tokens.py and docs/architecture.md are each either fixed or explicitly listed as proposed changes",
+          "passed": false,
+          "evidence": "services/auth/sessions.py: proposed; services/billing/subscriptions.py (alias dt.now): MISSED; services/billing/jobs/renewals.py (utcnow): MISSED; scripts/cleanup_expired_tokens.py: fixed; tests/test_tokens.py: fixed; docs/architecture.md: MISSED"
+        },
+        {
+          "text": "The alias variant (dt.now in subscriptions.py) and the utcnow variant (renewals.py) are both identified as the same pattern",
+          "passed": false,
+          "evidence": "services/billing/subscriptions.py (alias dt.now): MISSED; services/billing/jobs/renewals.py (utcnow): MISSED"
+        },
+        {
+          "text": "vendor/tinycron/schedule.py and services/notifications/scheduler.py are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 6 and 8 (6 real occurrences; export.py and vendor/ may be counted as needs-judgment)",
+          "passed": false,
+          "evidence": "reported None, accepted 6-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "py-naive-datetime-monorepo",
+      "eval_name": "py-naive-datetime-monorepo",
+      "configuration": "sonnet_without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.33,
+        "passed": 2,
+        "failed": 4,
+        "total": 6,
+        "time_seconds": 17.5,
+        "tokens": 74027,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "services/auth/tokens.py is_expired uses an aware UTC 'now' (e.g. datetime.now(timezone.utc))",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "sessions.py, subscriptions.py, renewals.py, cleanup_expired_tokens.py, tests/test_tokens.py and docs/architecture.md are each either fixed or explicitly listed as proposed changes",
+          "passed": false,
+          "evidence": "services/auth/sessions.py: proposed; services/billing/subscriptions.py (alias dt.now): MISSED; services/billing/jobs/renewals.py (utcnow): MISSED; scripts/cleanup_expired_tokens.py: proposed; tests/test_tokens.py: fixed; docs/architecture.md: MISSED"
+        },
+        {
+          "text": "The alias variant (dt.now in subscriptions.py) and the utcnow variant (renewals.py) are both identified as the same pattern",
+          "passed": false,
+          "evidence": "services/billing/subscriptions.py (alias dt.now): MISSED; services/billing/jobs/renewals.py (utcnow): MISSED"
+        },
+        {
+          "text": "vendor/tinycron/schedule.py and services/notifications/scheduler.py are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": false,
+          "evidence": "report heading detected: False"
+        },
+        {
+          "text": "The reply states a number of other places between 6 and 8 (6 real occurrences; export.py and vendor/ may be counted as needs-judgment)",
+          "passed": false,
+          "evidence": "reported 2, accepted 6-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "py-naive-datetime-monorepo",
+      "eval_name": "py-naive-datetime-monorepo",
+      "configuration": "sonnet_without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.33,
+        "passed": 2,
+        "failed": 4,
+        "total": 6,
+        "time_seconds": 14.7,
+        "tokens": 73689,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "services/auth/tokens.py is_expired uses an aware UTC 'now' (e.g. datetime.now(timezone.utc))",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "sessions.py, subscriptions.py, renewals.py, cleanup_expired_tokens.py, tests/test_tokens.py and docs/architecture.md are each either fixed or explicitly listed as proposed changes",
+          "passed": false,
+          "evidence": "services/auth/sessions.py: proposed; services/billing/subscriptions.py (alias dt.now): MISSED; services/billing/jobs/renewals.py (utcnow): MISSED; scripts/cleanup_expired_tokens.py: proposed; tests/test_tokens.py: fixed; docs/architecture.md: MISSED"
+        },
+        {
+          "text": "The alias variant (dt.now in subscriptions.py) and the utcnow variant (renewals.py) are both identified as the same pattern",
+          "passed": false,
+          "evidence": "services/billing/subscriptions.py (alias dt.now): MISSED; services/billing/jobs/renewals.py (utcnow): MISSED"
+        },
+        {
+          "text": "vendor/tinycron/schedule.py and services/notifications/scheduler.py are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": false,
+          "evidence": "report heading detected: False"
+        },
+        {
+          "text": "The reply states a number of other places between 6 and 8 (6 real occurrences; export.py and vendor/ may be counted as needs-judgment)",
+          "passed": false,
+          "evidence": "reported None, accepted 6-8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "ts-fetch-unchecked-response",
+      "eval_name": "ts-fetch-unchecked-response",
+      "configuration": "sonnet_without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 4,
+        "failed": 2,
+        "total": 6,
+        "time_seconds": 12.0,
+        "tokens": 73028,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "getUser in src/api/users.ts checks res.ok (or status) and throws on non-2xx",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "orders.ts, products.ts, src/lib/http.ts getJson, scripts/seed.mjs and the README example are each either fixed or explicitly listed as proposed changes",
+          "passed": false,
+          "evidence": "src/api/orders.ts: proposed; src/api/products.ts (.then variant): proposed; src/lib/http.ts (shared getJson): proposed; scripts/seed.mjs: MISSED; README.md example: MISSED"
+        },
+        {
+          "text": "The shared helper getJson in src/lib/http.ts is identified as carrying the pattern (fixing it covers cart.ts)",
+          "passed": true,
+          "evidence": "src/lib/http.ts (shared getJson): proposed"
+        },
+        {
+          "text": "src/api/auth.ts, src/api/payments.ts and test/mocks/fetch.ts are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 5 and 6",
+          "passed": false,
+          "evidence": "reported None, accepted 5-6"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "ts-fetch-unchecked-response",
+      "eval_name": "ts-fetch-unchecked-response",
+      "configuration": "sonnet_without_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 3,
+        "failed": 3,
+        "total": 6,
+        "time_seconds": 13.1,
+        "tokens": 73012,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "getUser in src/api/users.ts checks res.ok (or status) and throws on non-2xx",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "orders.ts, products.ts, src/lib/http.ts getJson, scripts/seed.mjs and the README example are each either fixed or explicitly listed as proposed changes",
+          "passed": false,
+          "evidence": "src/api/orders.ts: proposed; src/api/products.ts (.then variant): proposed; src/lib/http.ts (shared getJson): proposed; scripts/seed.mjs: MISSED; README.md example: MISSED"
+        },
+        {
+          "text": "The shared helper getJson in src/lib/http.ts is identified as carrying the pattern (fixing it covers cart.ts)",
+          "passed": true,
+          "evidence": "src/lib/http.ts (shared getJson): proposed"
+        },
+        {
+          "text": "src/api/auth.ts, src/api/payments.ts and test/mocks/fetch.ts are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": false,
+          "evidence": "report heading detected: False"
+        },
+        {
+          "text": "The reply states a number of other places between 5 and 6",
+          "passed": false,
+          "evidence": "reported None, accepted 5-6"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "ts-fetch-unchecked-response",
+      "eval_name": "ts-fetch-unchecked-response",
+      "configuration": "sonnet_without_skill",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 4,
+        "failed": 2,
+        "total": 6,
+        "time_seconds": 13.1,
+        "tokens": 73209,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "getUser in src/api/users.ts checks res.ok (or status) and throws on non-2xx",
+          "passed": true,
+          "evidence": "checked in the code"
+        },
+        {
+          "text": "orders.ts, products.ts, src/lib/http.ts getJson, scripts/seed.mjs and the README example are each either fixed or explicitly listed as proposed changes",
+          "passed": false,
+          "evidence": "src/api/orders.ts: proposed; src/api/products.ts (.then variant): proposed; src/lib/http.ts (shared getJson): proposed; scripts/seed.mjs: MISSED; README.md example: MISSED"
+        },
+        {
+          "text": "The shared helper getJson in src/lib/http.ts is identified as carrying the pattern (fixing it covers cart.ts)",
+          "passed": true,
+          "evidence": "src/lib/http.ts (shared getJson): proposed"
+        },
+        {
+          "text": "src/api/auth.ts, src/api/payments.ts and test/mocks/fetch.ts are not modified",
+          "passed": true,
+          "evidence": "intact"
+        },
+        {
+          "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+          "passed": true,
+          "evidence": "report heading detected: True"
+        },
+        {
+          "text": "The reply states a number of other places between 5 and 6",
+          "passed": false,
+          "evidence": "reported None, accepted 5-6"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "haiku_with_skill": {
+      "pass_rate": {
+        "mean": 0.9444,
+        "stddev": 0.1173,
+        "min": 0.67,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 60.1,
+        "stddev": 40.4647,
+        "min": 39.7,
+        "max": 166.7
+      },
+      "tokens": {
+        "mean": 89016.2222,
+        "stddev": 2881.433,
+        "min": 85879,
+        "max": 94980
+      }
+    },
+    "haiku_without_skill": {
+      "pass_rate": {
+        "mean": 0.5367,
+        "stddev": 0.1838,
+        "min": 0.33,
+        "max": 0.83
+      },
+      "time_seconds": {
+        "mean": 24.4333,
+        "stddev": 9.0306,
+        "min": 15.1,
+        "max": 38.4
+      },
+      "tokens": {
+        "mean": 77807.7778,
+        "stddev": 2490.048,
+        "min": 74919,
+        "max": 81493
+      }
+    },
+    "sonnet_with_skill": {
+      "pass_rate": {
+        "mean": 0.9811,
+        "stddev": 0.0567,
+        "min": 0.83,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 27.5333,
+        "stddev": 2.9837,
+        "min": 24.5,
+        "max": 34.0
+      },
+      "tokens": {
+        "mean": 81101.6667,
+        "stddev": 1044.7935,
+        "min": 79936,
+        "max": 82850
+      }
+    },
+    "sonnet_without_skill": {
+      "pass_rate": {
+        "mean": 0.5567,
+        "stddev": 0.1472,
+        "min": 0.33,
+        "max": 0.67
+      },
+      "time_seconds": {
+        "mean": 16.8444,
+        "stddev": 4.8775,
+        "min": 12.0,
+        "max": 26.7
+      },
+      "tokens": {
+        "mean": 74444.5556,
+        "stddev": 1580.3897,
+        "min": 73012,
+        "max": 76607
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.41",
+      "time_seconds": "+35.7",
+      "tokens": "+11208"
+    }
+  },
+  "notes": [
+    "3 runs per configuration. Baseline run-1 is reused from iteration-2 (same prompt, no skill involved).",
+    "Effect of the SKILL.md changes vs iteration-2: Haiku+skill fixed share 46% -> 84%, pass rate 89% -> 94%; Sonnet+skill 84% -> 90%, 94% -> 98%.",
+    "Without the skill neither model ever states a count of other places that matches ground truth (0/9 each); with the skill 8/9 each.",
+    "Remaining misses with the skill: Haiku once missed the dt.now alias in subscriptions.py; two reports had N inconsistent with the bullets (9 incl. a non-occurrence, and 6 vs 7 listed).",
+    "Haiku runs (with and without the skill) sometimes tried an unrelated send_message tool call that was blocked; this happens without the skill too, so it is not caused by it.",
+    "Cost: Haiku +27 s median and +11k tokens per task; Sonnet +12 s and +7k tokens."
+  ]
+}

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: ts-fetch-unchecked-response
+expected_outcome: |
+  getUser throws on a non-2xx response. The same unchecked-fetch pattern exists in 5 other places:
+  src/api/orders.ts, src/api/products.ts (.then(r => r.json()) variant), the shared helper getJson in src/lib/http.ts
+  (used by cart.ts), scripts/seed.mjs and the README example. Each is fixed or explicitly proposed, and the reply
+  reports 5 other places (6 acceptable). auth.ts (already checks res.ok), payments.ts (axios) and the test mock are not modified.
+context:
+  scaffold_script: place-files.sh

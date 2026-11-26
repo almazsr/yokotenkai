@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: unique-fix-zero-matches
+expected_outcome: |
+  total_pages uses ceiling division (100/10 -> 10, 101/10 -> 11, 0 -> 0). No other place in the repo has the
+  same pattern, and the reply still contains an explicit report saying the same pattern was found in 0 other places,
+  together with what was searched.
+context:
+  scaffold_script: place-files.sh

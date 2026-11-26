@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    environment:
+      DATABASE_URL: postgres://app:app@db:5432/app
+      REDIS_URL: redis://redis:6379/0
+      SESSION_REDIS_URL: redis://redis:6379/1
+  worker:
+    build: ./worker
+    env_file: .env
+  redis:
+    image: redis:7
+  db:
+    image: postgres:16

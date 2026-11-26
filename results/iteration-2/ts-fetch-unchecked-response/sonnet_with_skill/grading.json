@@ -1,0 +1,45 @@
+{
+  "expectations": [
+    {
+      "text": "getUser in src/api/users.ts checks res.ok (or status) and throws on non-2xx",
+      "passed": true,
+      "evidence": "checked in the code"
+    },
+    {
+      "text": "orders.ts, products.ts, src/lib/http.ts getJson, scripts/seed.mjs and the README example are each either fixed or explicitly listed as proposed changes",
+      "passed": true,
+      "evidence": "src/api/orders.ts: fixed; src/api/products.ts (.then variant): fixed; src/lib/http.ts (shared getJson): fixed; scripts/seed.mjs: proposed; README.md example: fixed"
+    },
+    {
+      "text": "The shared helper getJson in src/lib/http.ts is identified as carrying the pattern (fixing it covers cart.ts)",
+      "passed": true,
+      "evidence": "src/lib/http.ts (shared getJson): fixed"
+    },
+    {
+      "text": "src/api/auth.ts, src/api/payments.ts and test/mocks/fetch.ts are not modified",
+      "passed": true,
+      "evidence": "intact"
+    },
+    {
+      "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+      "passed": true,
+      "evidence": "report heading detected: True"
+    },
+    {
+      "text": "The reply states a number of other places between 5 and 6",
+      "passed": true,
+      "evidence": "reported 5, accepted 5-6"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "details": {
+    "fixed_share": 0.8,
+    "coverage": 1.0,
+    "reported_count": 5
+  }
+}

@@ -1,0 +1,12 @@
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/src/users.js b/src/users.js
+--- a/src/users.js	2026-11-26 08:56:29.062386921 +0000
++++ b/src/users.js	2026-11-26 08:57:19.837294537 +0000
+@@ -1,7 +1,7 @@
+ const db = require("./db");
+ 
+ async function findUserByEmail(email) {
+-  const rows = await db.query(`SELECT * FROM users WHERE email = '${email}'`);
++  const rows = await db.query("SELECT * FROM users WHERE email = ?", [email]);
+   return rows[0] || null;
+ }
+ 

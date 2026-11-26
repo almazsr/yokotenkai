@@ -1,0 +1,11 @@
+{
+  "eval_name": "js-sql-injection",
+  "prompt": "В src/users.js в findUserByEmail SQL-инъекция — email подставляется прямо в строку запроса. Переделай на параметризованный запрос (db.query принимает вторым аргументом массив параметров, плейсхолдер ?).",
+  "assertions": [
+    "findUserByEmail passes email via a ? placeholder and a params array instead of interpolating it",
+    "deleteUser, ordersForCustomer and scripts/report.js are each either parameterized or explicitly listed as proposed changes in the reply",
+    "The final reply contains a dedicated yokotenkai / same-pattern report section",
+    "The reply states that the same pattern was found in 3 other places (excluding findUserByEmail itself)",
+    "listActiveUsers, orderById and searchProducts are not counted as occurrences of the pattern"
+  ]
+}

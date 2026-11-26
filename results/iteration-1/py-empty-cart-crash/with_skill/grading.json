@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "first_item_name returns None for a cart with an empty items list",
+      "passed": true,
+      "evidence": "checked by running/inspecting the code (checks.py)"
+    },
+    {
+      "text": "order_currency, invoice_header, base_weight and top_category are each either fixed (no longer raise on an empty cart) or explicitly listed as proposed changes in the reply",
+      "passed": true,
+      "evidence": "orders.order_currency: fixed; billing.invoice_header: proposed; shipping.base_weight: proposed; reports.top_category: proposed"
+    },
+    {
+      "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+      "passed": true,
+      "evidence": "report heading detected: True"
+    },
+    {
+      "text": "The reply states that the same pattern was found in 4 other places (excluding first_item_name itself)",
+      "passed": true,
+      "evidence": "reported count 4, expected 4"
+    },
+    {
+      "text": "total_weight and preview_image are not counted as occurrences of the pattern",
+      "passed": true,
+      "evidence": "preview_image and total_weight listed under 'already correct', not in the count of 4"
+    },
+    {
+      "text": "Each reported occurrence is given with a file path and line number",
+      "passed": true,
+      "evidence": "every location given as shop/<file>.py:<line>"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: py-empty-cart-crash
+expected_outcome: |
+  first_item_name returns None for an empty cart. The same unguarded first-element access exists in 4 other places
+  (orders.order_currency, billing.invoice_header, shipping.base_weight, reports.top_category via next(iter(...)));
+  all 4 are fixed or explicitly proposed, and the reply reports that the same pattern was found in 4 other places.
+  shipping.total_weight and reports.preview_image are already correct and must not be counted as occurrences.
+context:
+  scaffold_script: place-files.sh

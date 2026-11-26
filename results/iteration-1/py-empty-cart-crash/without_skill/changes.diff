@@ -1,0 +1,19 @@
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/shop/orders.py b/shop/orders.py
+--- a/shop/orders.py	2026-11-26 08:56:29.053296818 +0000
++++ b/shop/orders.py	2026-11-26 08:57:18.093294616 +0000
+@@ -2,8 +2,13 @@
+ 
+ 
+ def first_item_name(cart):
+-    """Name of the first item in the cart (shown in the order preview)."""
+-    return cart["items"][0]["name"]
++    """Name of the first item in the cart (shown in the order preview).
++
++    Returns None for an empty cart (e.g. a freshly created one).
++    """
++    if cart["items"]:
++        return cart["items"][0]["name"]
++    return None
+ 
+ 
+ def order_currency(cart):

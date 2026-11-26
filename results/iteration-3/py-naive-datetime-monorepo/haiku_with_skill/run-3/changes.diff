@@ -1,0 +1,105 @@
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/docs/architecture.md b/docs/architecture.md
+--- a/docs/architecture.md	2026-11-26 09:03:26.812382998 +0000
++++ b/docs/architecture.md	2026-11-26 09:26:30.984295944 +0000
+@@ -3,7 +3,7 @@
+ ## Token expiry
+ 
+ Access tokens carry `expires_at` (aware UTC, from the DB). A token is expired when
+-`datetime.now() >= token.expires_at`. Sessions use the same rule with `last_seen + IDLE_TIMEOUT`.
++`datetime.now(timezone.utc) >= token.expires_at`. Sessions use the same rule with `last_seen + IDLE_TIMEOUT`.
+ 
+ ## Billing
+ 
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/scripts/cleanup_expired_tokens.py b/scripts/cleanup_expired_tokens.py
+--- a/scripts/cleanup_expired_tokens.py	2026-11-26 09:03:26.814397153 +0000
++++ b/scripts/cleanup_expired_tokens.py	2026-11-26 09:26:30.984030979 +0000
+@@ -1,7 +1,7 @@
+ """Cron: delete expired access tokens. Usage: python scripts/cleanup_expired_tokens.py"""
+-from datetime import datetime
++from datetime import datetime, timezone
+ 
+ 
+ def expired(tokens):
+-    cutoff = datetime.now()
++    cutoff = datetime.now(timezone.utc)
+     return [t for t in tokens if t.expires_at < cutoff]
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/services/auth/sessions.py b/services/auth/sessions.py
+--- a/services/auth/sessions.py	2026-11-26 09:03:26.813491619 +0000
++++ b/services/auth/sessions.py	2026-11-26 09:26:30.983399840 +0000
+@@ -1,11 +1,11 @@
+-from datetime import datetime, timedelta
++from datetime import datetime, timedelta, timezone
+ 
+ IDLE_TIMEOUT = timedelta(hours=2)
+ 
+ 
+ def session_is_idle(session):
+     # session.last_seen: aware UTC from the DB
+-    idle_for = datetime.now() - session.last_seen
++    idle_for = datetime.now(timezone.utc) - session.last_seen
+     return idle_for > IDLE_TIMEOUT
+ 
+ 
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/services/auth/tokens.py b/services/auth/tokens.py
+--- a/services/auth/tokens.py	2026-11-26 09:03:26.813348534 +0000
++++ b/services/auth/tokens.py	2026-11-26 09:26:30.983207190 +0000
+@@ -1,11 +1,11 @@
+-from datetime import datetime, timedelta
++from datetime import datetime, timedelta, timezone
+ 
+ ACCESS_TTL = timedelta(minutes=15)
+ 
+ 
+ def is_expired(token):
+     """token.expires_at is an aware UTC datetime loaded from the DB."""
+-    return datetime.now() >= token.expires_at
++    return datetime.now(timezone.utc) >= token.expires_at
+ 
+ 
+ def remaining_seconds(token):
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/services/billing/jobs/renewals.py b/services/billing/jobs/renewals.py
+--- a/services/billing/jobs/renewals.py	2026-11-26 09:03:26.813864008 +0000
++++ b/services/billing/jobs/renewals.py	2026-11-26 09:26:30.983686520 +0000
+@@ -2,7 +2,7 @@
+ 
+ 
+ def due_for_renewal(subs):
+-    now = datetime.datetime.utcnow()
++    now = datetime.datetime.now(datetime.timezone.utc)
+     return [s for s in subs if s.renews_at <= now]
+ 
+ 
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/services/billing/subscriptions.py b/services/billing/subscriptions.py
+--- a/services/billing/subscriptions.py	2026-11-26 09:03:26.813784216 +0000
++++ b/services/billing/subscriptions.py	2026-11-26 09:26:30.983533011 +0000
+@@ -1,11 +1,11 @@
+-from datetime import datetime as dt
++from datetime import datetime as dt, timezone
+ 
+ GRACE_DAYS = 3
+ 
+ 
+ def is_past_due(sub):
+     """sub.renews_at is aware UTC."""
+-    return dt.now() > sub.renews_at
++    return dt.now(timezone.utc) > sub.renews_at
+ 
+ 
+ def plan_price(sub, prices):
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/tests/test_tokens.py b/tests/test_tokens.py
+--- a/tests/test_tokens.py	2026-11-26 09:03:26.814488719 +0000
++++ b/tests/test_tokens.py	2026-11-26 09:26:30.984174337 +0000
+@@ -1,11 +1,11 @@
+-from datetime import datetime, timedelta
++from datetime import datetime, timedelta, timezone
+ from types import SimpleNamespace
+ 
+ from services.auth.tokens import is_expired
+ 
+ 
+ def make_token(minutes):
+-    return SimpleNamespace(expires_at=datetime.now() + timedelta(minutes=minutes))
++    return SimpleNamespace(expires_at=datetime.now(timezone.utc) + timedelta(minutes=minutes))
+ 
+ 
+ def test_fresh_token_not_expired():

@@ -1,0 +1,80 @@
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/.env.example b/.env.example
+--- a/.env.example	2026-11-26 09:03:26.814887929 +0000
++++ b/.env.example	2026-11-26 09:24:24.520218164 +0000
+@@ -1,4 +1,6 @@
+ DATABASE_URL=postgres://app:app@localhost:5432/app
++CACHE_REDIS_URL=redis://localhost:6379/0
++# Used by worker/ (queue connection), not by the web app
+ REDIS_URL=redis://localhost:6379/0
+ SESSION_REDIS_URL=redis://localhost:6379/1
+ DEBUG=1
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+--- a/.github/workflows/ci.yml	2026-11-26 09:03:26.815368905 +0000
++++ b/.github/workflows/ci.yml	2026-11-26 09:24:24.515050427 +0000
+@@ -6,7 +6,7 @@
+     services:
+       redis: {image: "redis:7", ports: ["6379:6379"]}
+     env:
+-      REDIS_URL: redis://localhost:6379/0
++      CACHE_REDIS_URL: redis://localhost:6379/0
+       SESSION_REDIS_URL: redis://localhost:6379/1
+     steps:
+       - uses: actions/checkout@v4
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/CHANGELOG.md b/CHANGELOG.md
+--- a/CHANGELOG.md	2026-11-26 09:03:26.815449015 +0000
++++ b/CHANGELOG.md	2026-11-26 09:24:24.521661335 +0000
+@@ -1,5 +1,8 @@
+ # Changelog
+ 
++## Unreleased
++- Web app cache variable renamed `REDIS_URL` -> `CACHE_REDIS_URL` (to distinguish it from `SESSION_REDIS_URL`). The worker still reads `REDIS_URL`.
++
+ ## 1.4.0 — 2026-03-02
+ - Cache moved to its own Redis database; configure it with `REDIS_URL`.
+ 
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/README.md b/README.md
+--- a/README.md	2026-11-26 09:03:26.815409961 +0000
++++ b/README.md	2026-11-26 09:24:24.518716688 +0000
+@@ -5,7 +5,7 @@
+ | Variable | Purpose |
+ |---|---|
+ | `DATABASE_URL` | Postgres connection string |
+-| `REDIS_URL` | Redis used for the page/profile cache |
++| `CACHE_REDIS_URL` | Redis used for the page/profile cache |
+ | `SESSION_REDIS_URL` | Separate Redis DB for user sessions |
+ | `DEBUG` | `1` enables debug mode |
+ 
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/deploy/k8s/web-deployment.yaml b/deploy/k8s/web-deployment.yaml
+--- a/deploy/k8s/web-deployment.yaml	2026-11-26 09:03:26.814999125 +0000
++++ b/deploy/k8s/web-deployment.yaml	2026-11-26 09:24:24.509518759 +0000
+@@ -11,7 +11,7 @@
+           env:
+             - name: DATABASE_URL
+               valueFrom: {secretKeyRef: {name: web, key: database-url}}
+-            - name: REDIS_URL
++            - name: CACHE_REDIS_URL
+               valueFrom: {secretKeyRef: {name: web, key: redis-url}}
+             - name: SESSION_REDIS_URL
+               valueFrom: {secretKeyRef: {name: web, key: session-redis-url}}
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/docker-compose.yml b/docker-compose.yml
+--- a/docker-compose.yml	2026-11-26 09:03:48.154819489 +0000
++++ b/docker-compose.yml	2026-11-26 09:24:24.515585356 +0000
+@@ -3,7 +3,7 @@
+     build: .
+     environment:
+       DATABASE_URL: postgres://app:app@db:5432/app
+-      REDIS_URL: redis://redis:6379/0
++      CACHE_REDIS_URL: redis://redis:6379/0
+       SESSION_REDIS_URL: redis://redis:6379/1
+   worker:
+     build: ./worker
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/scripts/healthcheck.sh b/scripts/healthcheck.sh
+--- a/scripts/healthcheck.sh	2026-11-26 09:03:26.815301307 +0000
++++ b/scripts/healthcheck.sh	2026-11-26 09:24:24.517061604 +0000
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+-redis-cli -u "$REDIS_URL" ping
++redis-cli -u "$CACHE_REDIS_URL" ping
+ psql "$DATABASE_URL" -c 'select 1' >/dev/null
+ echo ok

@@ -1,0 +1,28 @@
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/tests/test_paginate.py b/tests/test_paginate.py
+--- a/tests/test_paginate.py	1970-01-01 00:00:00.000000000 +0000
++++ b/tests/test_paginate.py	2026-11-26 08:57:19.216769369 +0000
+@@ -0,0 +1,11 @@
++from utils.paginate import total_pages
++
++
++def test_total_pages():
++    assert total_pages(0, 10) == 0
++    assert total_pages(1, 10) == 1
++    assert total_pages(10, 10) == 1
++    assert total_pages(11, 10) == 2
++    assert total_pages(99, 10) == 10
++    assert total_pages(100, 10) == 10
++    assert total_pages(101, 10) == 11
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/utils/paginate.py b/utils/paginate.py
+--- a/utils/paginate.py	2026-11-26 08:56:29.067384844 +0000
++++ b/utils/paginate.py	2026-11-26 08:57:19.204234679 +0000
+@@ -1,8 +1,6 @@
+ def total_pages(total, page_size):
+     """Number of pages needed to show `total` rows, `page_size` per page."""
+-    if total == 0:
+-        return 0
+-    return total // page_size + 1
++    return -(-total // page_size)
+ 
+ 
+ def page_slice(rows, page, page_size):

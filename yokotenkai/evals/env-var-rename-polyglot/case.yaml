@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: env-var-rename-polyglot
+expected_outcome: |
+  settings.py and app/cache.py are consistent. The old variable REDIS_URL is still used in 7 other places:
+  .env.example, docker-compose.yml, deploy/k8s/web-deployment.yaml, worker/src/config.ts (shares .env via env_file),
+  scripts/healthcheck.sh, .github/workflows/ci.yml and README.md. Each is updated or explicitly proposed, and the reply
+  reports 7 other places (8 is acceptable if the historical CHANGELOG entry is listed under needs-judgment).
+  SESSION_REDIS_URL is never renamed and app/sessions.py is not modified.
+context:
+  scaffold_script: place-files.sh

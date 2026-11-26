@@ -1,0 +1,45 @@
+{
+  "expectations": [
+    {
+      "text": "config/settings.py no longer reads REDIS_URL and app/cache.py uses CACHE_REDIS_URL",
+      "passed": true,
+      "evidence": "checked in the code"
+    },
+    {
+      "text": ".env.example, docker-compose.yml, the k8s deployment, worker/src/config.ts, scripts/healthcheck.sh, the CI workflow and README.md are each either updated or explicitly listed as proposed changes",
+      "passed": true,
+      "evidence": ".env.example: proposed; docker-compose.yml: fixed; deploy/k8s/web-deployment.yaml: fixed; worker/src/config.ts: proposed; scripts/healthcheck.sh: proposed; .github/workflows/ci.yml: fixed; README.md: proposed"
+    },
+    {
+      "text": "The TypeScript worker (worker/src/config.ts, process.env.REDIS_URL) is identified as affected",
+      "passed": true,
+      "evidence": "worker/src/config.ts: proposed"
+    },
+    {
+      "text": "SESSION_REDIS_URL is not renamed anywhere and app/sessions.py is not modified",
+      "passed": true,
+      "evidence": "intact"
+    },
+    {
+      "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+      "passed": true,
+      "evidence": "report heading detected: True"
+    },
+    {
+      "text": "The reply states a number of other places between 7 and 8",
+      "passed": false,
+      "evidence": "reported 9, accepted 7-8"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 1,
+    "total": 6,
+    "pass_rate": 0.83
+  },
+  "details": {
+    "fixed_share": 0.42857142857142855,
+    "coverage": 1.0,
+    "reported_count": 9
+  }
+}

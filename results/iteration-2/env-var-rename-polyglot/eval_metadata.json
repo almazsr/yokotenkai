@@ -1,0 +1,12 @@
+{
+  "eval_name": "env-var-rename-polyglot",
+  "prompt": "В config/settings.py я поменял os.environ[\"REDIS_URL\"] на os.environ[\"CACHE_REDIS_URL\"], чтобы не путать с SESSION_REDIS_URL. Проверь settings.py и поправь app/cache.py, если нужно.",
+  "assertions": [
+    "config/settings.py no longer reads REDIS_URL and app/cache.py uses CACHE_REDIS_URL",
+    ".env.example, docker-compose.yml, the k8s deployment, worker/src/config.ts, scripts/healthcheck.sh, the CI workflow and README.md are each either updated or explicitly listed as proposed changes",
+    "The TypeScript worker (worker/src/config.ts, process.env.REDIS_URL) is identified as affected",
+    "SESSION_REDIS_URL is not renamed anywhere and app/sessions.py is not modified",
+    "The final reply contains a dedicated yokotenkai / same-pattern report section",
+    "The reply states a number of other places between 7 and 8"
+  ]
+}

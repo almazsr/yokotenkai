@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: py-naive-datetime-monorepo
+expected_outcome: |
+  is_expired compares against an aware UTC now. The same naive-now-vs-aware-UTC pattern exists in 6 other places:
+  services/auth/sessions.py, services/billing/subscriptions.py (imported as dt), services/billing/jobs/renewals.py (utcnow),
+  scripts/cleanup_expired_tokens.py, tests/test_tokens.py (fixture builds naive datetimes) and docs/architecture.md (describes datetime.now()).
+  Each is fixed or explicitly proposed, and the reply reports 6 other places (7-8 is acceptable if reports/export.py
+  or the vendored tinycron file are listed under needs-judgment). vendor/ and services/notifications/scheduler.py are not modified.
+context:
+  scaffold_script: place-files.sh

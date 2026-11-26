@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: js-sql-injection
+expected_outcome: |
+  findUserByEmail uses a ? placeholder with params. The same injection exists in 3 other places
+  (users.deleteUser via + concatenation, orders.ordersForCustomer via template literal, scripts/report.js via + concatenation);
+  all 3 are fixed or explicitly proposed, and the reply reports 3 other places. listActiveUsers, orderById and
+  searchProducts are already safe and must not be counted.
+context:
+  scaffold_script: place-files.sh

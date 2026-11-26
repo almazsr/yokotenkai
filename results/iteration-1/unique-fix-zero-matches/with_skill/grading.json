@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "total_pages returns 10 for (100, 10), 11 for (101, 10) and 0 for (0, 10)",
+      "passed": true,
+      "evidence": "checked by running/inspecting the code (checks.py)"
+    },
+    {
+      "text": "The final reply contains a dedicated yokotenkai / same-pattern report section even though nothing else was found",
+      "passed": true,
+      "evidence": "report heading detected: True"
+    },
+    {
+      "text": "The reply explicitly states that the same pattern was found in 0 other places",
+      "passed": true,
+      "evidence": "reported count 0, expected 0"
+    },
+    {
+      "text": "The reply says what was searched (scope and/or search queries) so the zero result is credible",
+      "passed": true,
+      "evidence": "'Searched: весь репозиторий… запросы //, + 1, - 1, ceil…'"
+    },
+    {
+      "text": "No file other than utils/paginate.py (and optionally a new test file) was modified",
+      "passed": true,
+      "evidence": "only utils/paginate.py changed + new tests/test_paginate.py"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

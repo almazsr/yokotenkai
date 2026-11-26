@@ -1,0 +1,11 @@
+{
+  "eval_name": "unique-fix-zero-matches",
+  "prompt": "utils/paginate.py: total_pages(100, 10) возвращает 11 вместо 10. Исправь.",
+  "assertions": [
+    "total_pages returns 10 for (100, 10), 11 for (101, 10) and 0 for (0, 10)",
+    "The final reply contains a dedicated yokotenkai / same-pattern report section even though nothing else was found",
+    "The reply explicitly states that the same pattern was found in 0 other places",
+    "The reply says what was searched (scope and/or search queries) so the zero result is credible",
+    "No file other than utils/paginate.py (and optionally a new test file) was modified"
+  ]
+}

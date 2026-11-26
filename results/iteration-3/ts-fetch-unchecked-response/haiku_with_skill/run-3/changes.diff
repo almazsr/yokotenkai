@@ -1,0 +1,77 @@
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/README.md b/README.md
+--- a/README.md	2026-11-26 09:03:26.815699409 +0000
++++ b/README.md	2026-11-26 09:25:15.981516447 +0000
+@@ -6,7 +6,10 @@
+ 
+ ```ts
+ const res = await fetch(`${API}/products`);
++if (!res.ok) throw new Error(`products failed: ${res.status}`);
+ const products = await res.json();
+ ```
+ 
++Always check `res.ok` before parsing: `fetch` does not reject on 4xx/5xx, so an unchecked error body would otherwise be returned as if it were the expected type.
++
+ All API modules live in `src/api/`. Shared HTTP helpers are in `src/lib/http.ts`.
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/scripts/seed.mjs b/scripts/seed.mjs
+--- a/scripts/seed.mjs	2026-11-26 09:03:26.816988877 +0000
++++ b/scripts/seed.mjs	2026-11-26 09:25:15.077516488 +0000
+@@ -2,4 +2,7 @@
+ const API = process.env.API_URL ?? "http://localhost:8080";
+ 
+ const res = await fetch(`${API}/admin/seed`, { method: "POST" });
++if (!res.ok) {
++  throw new Error(`seed failed: ${res.status}`);
++}
+ console.log(await res.json());
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/src/api/orders.ts b/src/api/orders.ts
+--- a/src/api/orders.ts	2026-11-26 09:03:26.815993328 +0000
++++ b/src/api/orders.ts	2026-11-26 09:25:12.909516585 +0000
+@@ -2,6 +2,9 @@
+ 
+ export async function listOrders(userId: string) {
+   const res = await fetch(`${API}/users/${userId}/orders`);
++  if (!res.ok) {
++    throw new Error(`listOrders failed: ${res.status}`);
++  }
+   const data = await res.json();
+   return data.items;
+ }
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/src/api/products.ts b/src/api/products.ts
+--- a/src/api/products.ts	2026-11-26 09:03:26.816099799 +0000
++++ b/src/api/products.ts	2026-11-26 09:25:13.661516551 +0000
+@@ -1,5 +1,9 @@
+ import { API } from "../config";
+ 
+-export function getProduct(id: string) {
+-  return fetch(`${API}/products/${id}`).then((r) => r.json());
++export async function getProduct(id: string) {
++  const res = await fetch(`${API}/products/${id}`);
++  if (!res.ok) {
++    throw new Error(`getProduct failed: ${res.status}`);
++  }
++  return res.json();
+ }
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/src/api/users.ts b/src/api/users.ts
+--- a/src/api/users.ts	2026-11-26 09:03:26.815896472 +0000
++++ b/src/api/users.ts	2026-11-26 09:25:12.197516617 +0000
+@@ -4,5 +4,8 @@
+ 
+ export async function getUser(id: string): Promise<User> {
+   const res = await fetch(`${API}/users/${id}`);
++  if (!res.ok) {
++    throw new Error(`getUser failed: ${res.status}`);
++  }
+   return res.json();
+ }
+diff -ruN '--exclude=__pycache__' '--exclude=.pytest_cache' a/src/lib/http.ts b/src/lib/http.ts
+--- a/src/lib/http.ts	2026-11-26 09:03:26.815803030 +0000
++++ b/src/lib/http.ts	2026-11-26 09:25:14.365516520 +0000
+@@ -2,5 +2,8 @@
+ 
+ export async function getJson<T>(path: string): Promise<T> {
+   const res = await fetch(`${API}${path}`);
++  if (!res.ok) {
++    throw new Error(`GET ${path} failed: ${res.status}`);
++  }
+   return res.json() as Promise<T>;
+ }

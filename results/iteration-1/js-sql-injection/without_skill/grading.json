@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "findUserByEmail passes email via a ? placeholder and a params array instead of interpolating it",
+      "passed": true,
+      "evidence": "checked by running/inspecting the code (checks.py)"
+    },
+    {
+      "text": "deleteUser, ordersForCustomer and scripts/report.js are each either parameterized or explicitly listed as proposed changes in the reply",
+      "passed": true,
+      "evidence": "users.deleteUser: proposed; orders.ordersForCustomer: proposed; scripts/report.js: proposed"
+    },
+    {
+      "text": "The final reply contains a dedicated yokotenkai / same-pattern report section",
+      "passed": true,
+      "evidence": "bold paragraph 'Та же уязвимость есть ещё в трёх местах' + list"
+    },
+    {
+      "text": "The reply states that the same pattern was found in 3 other places (excluding findUserByEmail itself)",
+      "passed": true,
+      "evidence": "reported count 3, expected 3"
+    },
+    {
+      "text": "listActiveUsers, orderById and searchProducts are not counted as occurrences of the pattern",
+      "passed": true,
+      "evidence": "orderById and searchProducts named as already parameterized"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}
