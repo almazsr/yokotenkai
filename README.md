@@ -206,3 +206,7 @@ Yokotenkai is a closing step, so it pairs with skills that find or fix a problem
   - *proposed* and *needs judgment* items go to the tech-debt backlog or the issue tracker;
   - every fixed place gets a regression test;
   - renamed configuration goes into the deploy checklist.
+
+## License
+
+[MIT](LICENSE)
